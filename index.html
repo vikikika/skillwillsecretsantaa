@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Santa - ქუთაისი 2026</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="snow"></div>
+
+    <!-- სათაური და უკუთვლა -->
+    <header class="hero">
+      <div class="container">
+        <h1>🎅 Secret Santa — 2026</h1>
+        <p>
+          დარეგისტრირდი 19 დეკემბრამდე • ბიუჯეტი: 20–50 ლარი • შეხვედრა: 26
+          დეკემბერს
+        </p>
+        <div id="countdown">
+          <div class="time-box">
+            <span id="days">00</span><small>დღე</small>
+          </div>
+          <div class="time-box">
+            <span id="hours">00</span><small>საათი</small>
+          </div>
+          <div class="time-box">
+            <span id="minutes">00</span><small>წუთი</small>
+          </div>
+          <div class="time-box">
+            <span id="seconds">00</span><small>წამი</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- რეგისტრაცია -->
+    <section class="section" id="register">
+      <div class="container">
+        <div class="form-wrapper">
+          <h2 class="section-title">🎄 რეგისტრაცია</h2>
+          <form id="santaForm">
+            <div class="form-group">
+              <label for="firstName">სახელი *</label>
+              <input type="text" id="firstName" maxlength="40" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">გვარი *</label>
+              <input type="text" id="lastName" maxlength="40" required />
+            </div>
+            <div class="form-group">
+              <label for="wishlist">მინიშნება / რა მოგწონს *</label>
+              <textarea
+                id="wishlist"
+                maxlength="300"
+                placeholder="მაგ: წიგნები, ყავა, შარფი..."
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="avoid">არასასურველი (არასავალდებულო)</label>
+              <input
+                type="text"
+                id="avoid"
+                maxlength="200"
+                placeholder="მაგ: ტკბილეული, ალერგია..."
+              />
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary btn-full"
+              id="submitBtn"
+            >
+              დარეგისტრირება
+            </button>
+            <p class="success-msg" id="successMsg"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ადრესატის ნახვა -->
+    <section class="section section-alt" id="lookup">
+      <div class="container">
+        <div class="form-wrapper">
+          <h2 class="section-title">🎁 გაიგე შენი ადრესატი</h2>
+          <form id="lookupForm">
+            <div class="form-group">
+              <label for="lookupFirstName">სახელი *</label>
+              <input type="text" id="lookupFirstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lookupLastName">გვარი *</label>
+              <input type="text" id="lookupLastName" required />
+            </div>
+            <div class="form-group">
+              <label for="lookupCode">პირადი კოდი *</label>
+              <input
+                type="text"
+                id="lookupCode"
+                placeholder="მაგ: A7K9P2"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              ნახვა
+            </button>
+          </form>
+          <div id="matchResult" style="display: none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ორგანიზატორის პანელი -->
+    <section class="section" id="admin">
+      <div class="container">
+        <!-- შესვლა -->
+        <div class="form-wrapper" id="adminLogin">
+          <h2 class="section-title">🔒 ორგანიზატორის პანელი</h2>
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminPassword">პაროლი</label>
+              <input
+                type="password"
+                id="adminPassword"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full">
+              შესვლა
+            </button>
+            <p class="success-msg" id="adminMsg"></p>
+          </form>
+        </div>
+
+        <!-- პანელი (შესვლამდე დამალულია) -->
+        <div id="adminPanel" style="display: none">
+          <div class="admin-header">
+            <div>
+              <h2
+                class="section-title"
+                style="text-align: left; margin-bottom: 4px"
+              >
+                მონაწილეთა ბაზა (<span id="count">0</span>)
+              </h2>
+              <p style="color: #666">
+                წილისყრა სერვერზე ტარდება, ორგანიზატორიც ხედავს მხოლოდ კოდებს.
+              </p>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-secondary" id="syncBtn">
+                🔄 ბაზის განახლება
+              </button>
+              <button class="btn btn-secondary" id="exportBtn">
+                📥 CSV / Excel ექსპორტი
+              </button>
+              <button class="btn btn-primary" id="drawBtn">
+                🎲 წილისყრის ჩატარება
+              </button>
+              <button class="btn btn-secondary" id="logoutBtn">გასვლა</button>
+            </div>
+          </div>
+
+          <p
+            class="success-msg"
+            id="adminStatus"
+            style="margin: 0 0 12px; text-align: left"
+          ></p>
+
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="ძიება სახელით, გვარით ან მინიშნებით..."
+            />
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>სახელი და გვარი</th>
+                  <th>მინიშნება / რა მოგწონს</th>
+                  <th>არასასურველი</th>
+                  <th>მოქმედება</th>
+                </tr>
+              </thead>
+              <tbody id="participantsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="results-box" id="resultsBox" style="display: none">
+            <h3>🔑 პირადი კოდები</h3>
+            <p style="margin-bottom: 12px; color: #555">
+              გაუგზავნე თითოეულ მონაწილეს მხოლოდ თავისი კოდი. ადრესატს ის თვითონ
+              ნახავს საიტზე.
+            </p>
+            <div class="pairs-grid" id="pairsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="skript.js"></script>
+  </body>
+</html>
