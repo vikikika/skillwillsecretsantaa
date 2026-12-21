@@ -334,7 +334,7 @@ async function runDraw(force = false) {
 }
 
 $("drawBtn").addEventListener("click", () => {
-  if (Date.now() < new Date("2026-12-19T00:00:00+04:00").getTime()) {
+  if (Date.now() < new Date("2026-12-23T00:00:00+04:00").getTime()) { 
     if (!confirm("წილისყრა დაგეგმილია 19 დეკემბერს. გინდა წინასწარ ჩაატარო?"))
       return;
   }
