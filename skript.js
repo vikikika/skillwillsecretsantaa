@@ -1,7 +1,7 @@
 // ===== 0. კონფიგურაცია =====
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwzNZU42KUzxhUx3anmnus0yqLygInzm8s7wv6p0rGha62aOfpnbV4JVsUmXxxWgBmhsQ/exec";
-const DEADLINE = new Date("2026-12-19T23:59:59+04:00").getTime(); // ქუთაისის დრო (UTC+4)
+const DEADLINE = new Date("2026-12-23T23:59:59+04:00").getTime(); // ქუთაისის დრო (UTC+4)
 
 const $ = (id) => document.getElementById(id);
 
