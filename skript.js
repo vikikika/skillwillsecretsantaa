@@ -136,7 +136,7 @@ $("lookupForm").addEventListener("submit", async (e) => {
     const note = document.createElement("p");
     note.style.cssText = "margin-top:8px;font-size:13px;color:#666";
     note.textContent =
-      "ბიუჯეტი: 20-50 ლარი • შეხვედრა: 26 დეკემბერს, აუდიტორიაში.";
+      "ბიუჯეტი: 20-30 ლარი • შეხვედრა: 25 დეკემბერს, 18:00 აუდიტორიაში.";
 
     box.replaceChildren(
       h,
